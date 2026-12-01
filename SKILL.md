@@ -3,7 +3,7 @@ name: make-it-payload
 description: Build, extend, review, and improve Payload 3 or 4 projects using the components and integration patterns Payload already provides. Use when creating Payload features or custom Admin UI, choosing native components during implementation, or reviewing and cleaning up existing work.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.2"
 ---
 
 # Make It Payload
@@ -30,6 +30,14 @@ Read [version-compatibility.md](references/version-compatibility.md) and select 
 2. Read the project's Payload development skill if provided. In an installed app, look for `node_modules/payload/skills/payload/SKILL.md`; in a Payload checkout, inspect `packages/payload/skills/payload/SKILL.md`. These are optional sources, not installation prerequisites. If absent, continue with the installed packages and official version-appropriate documentation; do not require a separate checkout or another skill.
 3. Inspect `@payloadcms/ui` public exports, relevant prop types, implementations, and existing consumers in the same version. Source files are evidence of behavior, not permission to use an unexported internal import. Use official version-appropriate documentation when local evidence is insufficient.
 4. Locate the intended integration points for a new feature, or trace an existing feature through its real Admin layout, navigation, views, overlays, and providers. Compare it with a similar built-in Payload journey. Where forms are involved, establish document-form versus independent local state before choosing components.
+
+## Workflow fit
+
+Evaluate how the feature fits the host application's existing workflows and users' mental model, alongside its functionality and visual consistency. Inspect comparable built-in journeys and supported extension points before deciding how to integrate it. Choose the approach that best supports the user's task within the platform's capabilities; do not prescribe a particular navigation structure or component arrangement in advance. Ground findings in concrete user friction and explain why a proposed change improves the complete journey. Matching the theme or reusing native components alone does not establish good workflow integration.
+
+Review composition as a product decision: alternate representations of the same content should form a coherent view-switching workflow; information density, control widths, field spacing, and typography should suit the user's task. Trace each visible control and explanation to a requirement or demonstrated need. Reusing a native component does not justify adding an unnecessary control, repeated label, or persistent instruction. Accessibility alternatives should fit existing editor/actions where possible rather than automatically adding another field to every item.
+
+Treat alternate views of a collection as one family, including multiple custom views. Review switching between every relevant pair, a consistent switcher and active state, shared page/toolbar hierarchy, and retention of applicable search, filters, sorting, and preferences. Controls added to an existing group should match the comparable controls in that group in dimensions, padding, icon treatment, and visual interaction states; verify the rendered result rather than relying on component names or size props.
 
 ## Build or extend with Payload
 
@@ -86,7 +94,7 @@ Prioritize implementation gaps and review findings by user impact across the ent
 - Exercise the actual Admin journey: navigate in and out, use toolbar actions and tabs, search/filter/sort lists, select items, open/close nested overlays, and observe loading, empty, success, failure, permission, and unsaved-change states where applicable. Also verify form editing, keyboard navigation, dropdown clipping, scrolling, and relevant responsive layouts.
 - Use the `payload-accessibility` skill when available for affected UI. If unavailable, inspect labels, accessible names/states, keyboard/focus behavior, errors, light/dark modes, and contrast settings supported by that version; report the missing specialized evidence. Use the bundled checklist for relevant criteria and verification needs. Do not install another skill solely to proceed, and do not claim accessibility from component choice alone.
 - If browser tools or a running app are unavailable, continue with source inspection and explicitly mark visual and interaction behavior unverified. Do not represent source checks as runtime evidence.
-- Visually compare with an equivalent built-in Payload view, composition, or control in the same running app/version. Verify theme providers and any enhanced-contrast mode actually supported by that version, rather than manually changing DOM attributes and assuming context updated. A missing v4-only mode or component is not a v3 defect.
+- Visually compare with an equivalent built-in Payload view, composition, or control in the same running app/version. Assess representative populated screens at the same viewport: visible item count, thumbnail prominence, primary versus secondary information, label/control/help spacing, and content-appropriate control widths. Do not stop at matching colors or component heights. Verify theme providers and any enhanced-contrast mode actually supported by that version, rather than manually changing DOM attributes and assuming context updated. A missing v4-only mode or component is not a v3 defect.
 - Verify production behavior when imports, RSC/client boundaries, exports, or packaging change. Follow the project's production workflow; a dev-server pass does not establish production bundling correctness. Report unavailable checks.
 
 For handoff, state the resolved Payload version, what was built or changed, which journey areas were verified, what remains custom and why, and actual verification results. In review mode, lead with the highest-impact findings; in build mode, lead with the completed behavior. Include relevant WCAG 2.2 A/AA criteria and manual/AT gaps for UI work, proportionally. Keep assessment-only findings concrete enough to implement. Do not claim the entire project is Payload-native or accessible based on a partial scan.
