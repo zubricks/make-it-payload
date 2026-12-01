@@ -1,11 +1,11 @@
 # Payload 3 and 4 compatibility
 
-Use this reference before making version-specific recommendations. This skill supports reviewing Payload 3.x and 4.x projects in place; it is not a v3-to-v4 migration. Installed package exports, prop types, styles, and consumers take precedence over the examples here, especially across minor releases and betas.
+Use this reference before making version-specific recommendations. This skill supports building for Payload 3.x and 4.x and reviewing existing projects in place; it is not a v3-to-v4 migration. Installed package exports, prop types, styles, and consumers take precedence over the examples here, especially across minor releases and betas.
 
 ## Select the project's version
 
 - Resolve `payload`, `@payloadcms/ui`, and relevant adapters/plugins from the target application. Check the resolved package or lockfile rather than assuming a manifest range identifies the installed release. A multi-app workspace can contain both majors.
-- Record the exact version and evidence in the review. Package export maps can block `package.json` subpath imports; read package metadata from disk or use the project's package-manager tooling instead of importing an unexported subpath.
+- Record the exact version and evidence for the build or review. For a new project without installed packages, use the user-specified or template-selected version and matching official sources; do not choose a beta merely because its examples are newer. Package export maps can block `package.json` subpath imports; read package metadata from disk or use the project's package-manager tooling instead of importing an unexported subpath.
 - Use matching tagged source or documentation. Do not mistake the current documentation, a neighboring v4 checkout, or a beta migration guide for v3 implementation requirements.
 - If the package version or API cannot be established, report the uncertainty and avoid speculative rewrites. Do not upgrade dependencies to make a proposed replacement available.
 
@@ -51,4 +51,4 @@ Primary references:
 - [V3.92.0 theme provider](https://github.com/payloadcms/payload/blob/v3.92.0/packages/ui/src/providers/Theme/index.tsx)
 - [V4.0.0-beta.7 public client exports](https://github.com/payloadcms/payload/blob/v4.0.0-beta.7/packages/ui/src/exports/client/index.ts)
 
-When guidance changes, check a representative v3 project as well as a v4 project. Include a no-form workflow and cases where a native replacement exists in only one major. Keep source/type verification separate from browser or assistive-technology evidence.
+When guidance changes, check a representative v3 project as well as a v4 project. Consider both a new-build request and an existing-code review. Include a no-form workflow and cases where a native replacement exists in only one major. Keep source/type verification separate from browser or assistive-technology evidence.

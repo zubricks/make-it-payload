@@ -1,6 +1,6 @@
 # Payload integration review checklist
 
-Use the project's installed version and conventions as the authority. Apply the version branch in [version-compatibility.md](version-compatibility.md) first; a v3 review must not enforce v4 styling or component availability. Names below are discovery leads, not a guaranteed cross-version API catalog. Confirm public exports, types, provider requirements, and a working consumer before changing code.
+Use the project's installed version and conventions as the authority. Apply the version branch in [version-compatibility.md](version-compatibility.md) first; a v3 review must not enforce v4 styling or component availability. Use these checks before choosing an implementation, during development, and when reviewing finished work. Names below are discovery leads, not a guaranteed cross-version API catalog. Confirm public exports, types, provider requirements, and a working consumer before creating or changing code.
 
 ## 1. Page shell, layout, and navigation
 
@@ -84,6 +84,8 @@ Use existing project tooling and relevant fixtures. Cover the relevant journey a
 Apply the accessibility workflow for plausibly affected WCAG 2.2 A/AA criteria; common ones include 1.3.1, 1.4.3, 1.4.11, 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11, 2.5.3, 2.5.7, 2.5.8, 3.3.1, 3.3.2, 4.1.2, and 4.1.3. Select criteria from actual behavior. Axe and DOM assertions do not prove screen-reader speech or whole-product conformance.
 
 ## 9. Calibration examples
+
+**New list/dashboard:** before implementation, map the requested layout, navigation, actions, data display, and feedback to suitable public Payload APIs. Build a working slice and verify it before copying the pattern. Do not wait for a form-control audit after the page is built.
 
 **Custom list/dashboard:** inspect its shell, header, toolbar, search/filter controls, table/cards, row and bulk actions, pagination, loading, no-results state, and notifications. A page with no editable fields still requires a complete review.
 
