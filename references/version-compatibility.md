@@ -41,14 +41,20 @@ A feature's custom graph, diff, or frontend branding does not require a framewor
 
 ## Evidence and maintenance
 
-Shared primitive examples and major-specific Button, Banner, search, tabs, and theme API checks were type-checked against local installations of `@payloadcms/ui` **3.88.0**, **3.90.1**, and **4.0.0-beta.7**. V3 checks also confirmed that v4-only tab/search exports, destructive Button variants, and enhanced-contrast properties are rejected. Additional tagged **3.92.0** source was checked for public exports, v3 theme context, and styling. This is evidence for the version branches above, not a claim that all historical 3.x/4.x APIs or browser behavior have been tested.
+Reproducible checks on **2026-12-01** passed against `payload` / `@payloadcms/ui` **3.94.2** and **4.0.0-beta.12**, with Next **16.4.6**, React **19.3.1**, TypeScript **6.0.3** and Node **24.22.3**. The committed fixtures and dependency lockfiles are in `validation/v3` and `validation/v4`.
+
+The checks verify shared public exports; controlled text/select/checkbox props; document field and document drawer contracts; version-specific Button, Banner, search, tabs and theme APIs; rejection of incompatible major-specific API names; public styling entry points; and actual `formatAdminURL` results for non-default Admin/API routes. They do **not** mount providers, render controls or open drawers.
+
+See [evaluation instructions](../evals/README.md) for commands and [dated results](../evals/results/2026-12-01/README.md) for exact evidence and limits. The reports include dependency-lock and fixture hashes. Browser, production bundling, visual/keyboard behavior, actual document-form isolation and assistive-technology checks remain unperformed by this compatibility suite. Successful compilation does not establish those outcomes or all-version support.
+
+Earlier source/type checks covered 3.88.0, 3.90.1 and beta.7, plus tagged 3.92.0 source; those historical checks were not reproduced in the current suite. Installed project APIs still take precedence over either record.
 
 Primary references:
 
-- [V3.92.0 public client exports](https://github.com/payloadcms/payload/blob/v3.92.0/packages/ui/src/exports/client/index.ts)
-- [V3.92.0 Button props](https://github.com/payloadcms/payload/blob/v3.92.0/packages/ui/src/elements/Button/types.ts)
-- [V3.92.0 styling variables and mixins](https://github.com/payloadcms/payload/blob/v3.92.0/packages/ui/src/scss/vars.scss)
-- [V3.92.0 theme provider](https://github.com/payloadcms/payload/blob/v3.92.0/packages/ui/src/providers/Theme/index.tsx)
-- [V4.0.0-beta.7 public client exports](https://github.com/payloadcms/payload/blob/v4.0.0-beta.7/packages/ui/src/exports/client/index.ts)
+- [V3.94.2 public client exports](https://github.com/payloadcms/payload/blob/v3.94.2/packages/ui/src/exports/client/index.ts)
+- [V3.94.2 Button props](https://github.com/payloadcms/payload/blob/v3.94.2/packages/ui/src/elements/Button/types.ts)
+- [V3.94.2 styling variables and mixins](https://github.com/payloadcms/payload/blob/v3.94.2/packages/ui/src/scss/vars.scss)
+- [V3.94.2 theme provider](https://github.com/payloadcms/payload/blob/v3.94.2/packages/ui/src/providers/Theme/index.tsx)
+- [V4.0.0-beta.12 public client exports](https://github.com/payloadcms/payload/blob/v4.0.0-beta.12/packages/ui/src/exports/client/index.ts)
 
 When guidance changes, check a representative v3 project as well as a v4 project. Consider both a new-build request and an existing-code review. Include a no-form workflow and cases where a native replacement exists in only one major. Keep source/type verification separate from browser or assistive-technology evidence.

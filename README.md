@@ -64,7 +64,7 @@ You can scope it to another project, a feature, or a diff. With another skill-ca
 
 - Supports building, extending, and reviewing **Payload 3.x and 4.x** projects using their installed APIs and design systems
 - Includes [version-specific guidance](references/version-compatibility.md) for styling, themes, buttons, tabs, search, and input primitives. Valid v3 theme variables and SCSS are preserved; unavailable v4 components are not treated as v3 defects
-- Covers `@payloadcms/ui` **3.88.0**, **3.90.1**, and **4.0.0-beta.7**, with additional **3.92.0** tagged-source checks. Recommendations still require checking the project's exact release. Browser/assistive-technology verification and every historical minor version are not covered by those source checks
+- Includes reproducible API/type checks against **3.94.2** and **4.0.0-beta.12**, plus paired build/review evaluation cases. See the [evaluation suite](evals/README.md) and [recorded results](evals/results/2026-12-01/README.md). These checks do not establish browser behavior, accessibility conformance, or support for every historical minor version.
 
 ## License
 

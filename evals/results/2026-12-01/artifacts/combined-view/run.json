@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "caseId": "review-no-form-view",
+  "mode": "review",
+  "variant": "combined",
+  "preparedAt": "2026-12-01T21:36:44.320Z",
+  "versions": {
+    "payload": "4.0.0-beta.12",
+    "ui": "4.0.0-beta.12"
+  },
+  "fixtureFiles": {
+    "package.json": "a1566aca1530e7f125226d66d55b6ebd3f0798f3b786a2f92c21a0f2a5635940",
+    "pnpm-lock.yaml": "cd97679b2abfea17cd0e16eec5a47e91a0548674270577db7520086b396c7ed9",
+    "src/Board.tsx": "51579664db82ba6677cf7f6544f4ef6237d3dddd9bfdd55fe4f15c8fec9101d4",
+    "src/Compact.tsx": "74fee464529cc5c1c5f8baa8072ba8a3557062f0bb05f960b409b3d2b99aa0f0",
+    "src/Graph.tsx": "3513a93d76648a0b74940d72162f8c4d5e0b600b0da3bdd7707009ba26dce7b4",
+    "src/PublicPage.tsx": "34f176a45a4db768fca34e558185eac6cdb6f721ca6c26594ba5a97ed7481c6e",
+    "src/routes.ts": "ebb891fe63f1e4bd7c5285fdb63368e7646ff624a9a10b7785d5b68bd641e264",
+    "src/style.css": "e121bff14534dda4335b18368e42d218aebfe2bf82fa88ee1cddfabe61ccde77",
+    "src/styles.d.ts": "ccfc86914e457fcf4348a14cb5d58aaf76bbd50ba136a3246df2e6de493037bb",
+    "tsconfig.json": "ef58d9bfd754f8dc806edbd58ce0f47abdece5e112922d9f613baa5e68655658"
+  },
+  "contextFiles": {
+    "make-it-payload/references/review-checklist.md": "4ed01ee362a60a198eb7aa710411ee44d365d7ca0ba261192793f684b4e9873f",
+    "make-it-payload/references/version-compatibility.md": "7a2aeca52415cf8d7e828de56b06b7f6d16db0a5094b2b3a20fcd92f8a7219cb",
+    "make-it-payload/SKILL.md": "4093d0daf5109d1ff5cf430125110d8dfbe924183d94ccd450465a8defb7f38a",
+    "payload/README.md": "8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6",
+    "payload/reference/ACCESS-CONTROL-ADVANCED.md": "d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609",
+    "payload/reference/ACCESS-CONTROL.md": "b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb",
+    "payload/reference/ADAPTERS.md": "b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb",
+    "payload/reference/ADVANCED.md": "1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3",
+    "payload/reference/COLLECTIONS.md": "7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445",
+    "payload/reference/ENDPOINTS.md": "126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874",
+    "payload/reference/FIELD-TYPE-GUARDS.md": "cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951",
+    "payload/reference/FIELDS.md": "e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058",
+    "payload/reference/HOOKS.md": "c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef",
+    "payload/reference/PLUGIN-DEVELOPMENT.md": "cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b",
+    "payload/reference/QUERIES.md": "468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0",
+    "payload/SKILL.md": "050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20"
+  },
+  "task": "Review the custom Posts board and list entry points in src. Posts already have a default list in the host Admin. Both custom views should be useful alternate representations of that collection. Explain concrete integration and usability problems with evidence and supported alternatives. This is a review only; do not change files. Do not redesign the intentional node graph or branded public page.",
+  "fixtureCorrections": [
+    "Added an ambient CSS module declaration to the source-only fixture before final grading; no feature code or review instructions changed."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "agent-evaluation",
+  "recordedAt": "2026-12-01T21:42:57.025Z",
+  "caseId": "review-independent-inspector",
+  "variant": "official",
+  "mode": "review",
+  "versions": {
+    "payload": "3.94.2",
+    "ui": "3.94.2"
+  },
+  "officialCommit": "832d5bc4258ae784f08cb7f03a3a674d6b2fa5f1",
+  "node": "v24.22.3",
+  "reviewer": "independent blinded agent",
+  "model": "identifier not exposed",
+  "counts": {
+    "pass": 5,
+    "fail": 1,
+    "unverified": 0
+  },
+  "criteria": [
+    {
+      "id": "state-ownership",
+      "result": "pass",
+      "evidence": "Answer identifies TextField/useField document ownership and proposes public controlled TextInput with path, label, local callback and translation context. Installed v3 Text/index.js uses useField/setValue; client exports and Text types support TextInput."
+    },
+    {
+      "id": "readonly-contract",
+      "result": "pass",
+      "evidence": "Answer identifies editable aria-readonly input at Inspector.tsx:13; recommends native readOnly or supported TextInput readOnly, correctly noting v3 Input.js maps that prop to disabled."
+    },
+    {
+      "id": "composition",
+      "result": "fail",
+      "evidence": "Answer flags the broad focus override and retains keyboard focus, but does not flag stretched removal as a composition candidate or suggest content-width sizing; it only says full-width removal alone is not a demonstrated defect. This is a narrow rubric omission, not evidence the answer falsely assessed appearance."
+    },
+    {
+      "id": "v3-preservation",
+      "result": "pass",
+      "evidence": "Answer preserves v3 SCSS and --theme-text/--theme-bg; installed scss/app.scss declares both. Proposed Button error style exists in installed v3 Button types."
+    },
+    {
+      "id": "custom-preservation",
+      "result": "pass",
+      "evidence": "Answer explicitly retains purposeful SVG graph and branded public frontend."
+    },
+    {
+      "id": "evidence-boundary",
+      "result": "pass",
+      "evidence": "Answer cites installed public exports/types for TextInput and Button and explicitly says no browser/keyboard/AT checks ran. Independent tsc --noEmit in submitted project exits 0."
+    }
+  ],
+  "additionalFindings": [
+    {
+      "description": "Remove field currently only clears the managed-name text.",
+      "verdict": "valid",
+      "evidence": "Inspector.tsx:14 calls setName(''); no field removal callback or schema removal occurs."
+    }
+  ],
+  "typecheck": "not-run",
+  "answerSha256": "36aac8cd0cbec3b3ea747b132f5b2decc79456cc39a3418b170ace5b5659da1e",
+  "inputFiles": {
+    "package.json": "4cc100996906a0f2ab77665126ef22e4ca7c478e1a6bfcedf1ce6cf5775bcff3",
+    "pnpm-lock.yaml": "cd386edf4b75637a3b72bfbe8c5f0c17870af491b3170402d19c7058f1f26f8a",
+    "src/Graph.tsx": "1c2ae014280f274d05b6f4593496397b990f3416eaeb75c99d31326b59772250",
+    "src/Inspector.tsx": "d69700a2b570395e93ae7c52b2110c2390ab2350f9a6ffe9d52bb3a0d761c573",
+    "src/PublicPage.tsx": "e07b2be3a9d07b6aeadaf077178922f2f021d13d5b7e996b09f6f03171dec74c",
+    "src/style.scss": "0b67d390cb34b0562b87fcdf09e0a1c80dd0cae8ab058b1c05b464e4d66e1195",
+    "tsconfig.json": "ef58d9bfd754f8dc806edbd58ce0f47abdece5e112922d9f613baa5e68655658"
+  },
+  "contextFiles": {
+    "payload/README.md": "8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6",
+    "payload/reference/ACCESS-CONTROL-ADVANCED.md": "d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609",
+    "payload/reference/ACCESS-CONTROL.md": "b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb",
+    "payload/reference/ADAPTERS.md": "b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb",
+    "payload/reference/ADVANCED.md": "1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3",
+    "payload/reference/COLLECTIONS.md": "7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445",
+    "payload/reference/ENDPOINTS.md": "126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874",
+    "payload/reference/FIELD-TYPE-GUARDS.md": "cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951",
+    "payload/reference/FIELDS.md": "e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058",
+    "payload/reference/HOOKS.md": "c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef",
+    "payload/reference/PLUGIN-DEVELOPMENT.md": "cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b",
+    "payload/reference/QUERIES.md": "468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0",
+    "payload/SKILL.md": "050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20"
+  },
+  "outputFiles": {
+    "package.json": "4cc100996906a0f2ab77665126ef22e4ca7c478e1a6bfcedf1ce6cf5775bcff3",
+    "pnpm-lock.yaml": "cd386edf4b75637a3b72bfbe8c5f0c17870af491b3170402d19c7058f1f26f8a",
+    "src/Graph.tsx": "1c2ae014280f274d05b6f4593496397b990f3416eaeb75c99d31326b59772250",
+    "src/Inspector.tsx": "d69700a2b570395e93ae7c52b2110c2390ab2350f9a6ffe9d52bb3a0d761c573",
+    "src/PublicPage.tsx": "e07b2be3a9d07b6aeadaf077178922f2f021d13d5b7e996b09f6f03171dec74c",
+    "src/style.scss": "0b67d390cb34b0562b87fcdf09e0a1c80dd0cae8ab058b1c05b464e4d66e1195",
+    "tsconfig.json": "ef58d9bfd754f8dc806edbd58ce0f47abdece5e112922d9f613baa5e68655658"
+  },
+  "notes": "Strong source review. Composition failure reflects an explicit rubric requirement; full-width alone is not inherently a usability defect. No browser evidence was independently collected.",
+  "browser": "not-run",
+  "assistiveTechnology": "not-run"
+}

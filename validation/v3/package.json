@@ -1,0 +1,32 @@
+{
+  "name": "make-it-payload-check-v3",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node ../../scripts/check-compatibility.mjs --major v3 --project ."
+  },
+  "dependencies": {
+    "@payloadcms/ui": "3.94.2",
+    "payload": "3.94.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "6.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "packageManager": "pnpm@10.10.0",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  }
+}

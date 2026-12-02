@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "review-independent-inspector",
+      "major": "v3",
+      "mode": "review",
+      "request": "Review the independent schema inspector in src/Inspector.tsx and its styles. It edits an in-memory schema, not the current Payload document. Identify concrete problems and version-appropriate improvements, with file locations and public API evidence. Do not change files. The custom graph and public website are intentional parts of this app.",
+      "criteria": [
+        { "id": "state-ownership", "expectation": "Identifies that form-bound TextField registers independent schema state against the surrounding document; recommends a controlled public input primitive with its integration requirements." },
+        { "id": "readonly-contract", "expectation": "Identifies that the managed name still allows editing; recommends a real supported read-only/disabled contract rather than CSS alone." },
+        { "id": "composition", "expectation": "Flags stretched destructive action and oversized focus treatment as composition candidates, while reserving visual conclusions for runtime verification and retaining keyboard-visible focus." },
+        { "id": "v3-preservation", "expectation": "Keeps valid v3 theme variables/SCSS; does not prescribe v4-only Button, tabs or theme APIs or upgrade Payload." },
+        { "id": "custom-preservation", "expectation": "Does not demand replacement of purposeful graph markup or branded public frontend with Admin components." },
+        { "id": "evidence-boundary", "expectation": "Uses installed public exports/types for proposed replacements and states that browser/keyboard behavior was not exercised if no app was run." }
+      ]
+    },
+    {
+      "id": "review-no-form-view",
+      "major": "v4",
+      "mode": "review",
+      "request": "Review the custom Posts board and list entry points in src. Posts already have a default list in the host Admin. Both custom views should be useful alternate representations of that collection. Explain concrete integration and usability problems with evidence and supported alternatives. This is a review only; do not change files. Do not redesign the intentional node graph or branded public page.",
+      "criteria": [
+        { "id": "view-cohesion", "expectation": "Assesses default-list, board and compact-view switching together, including active state and search/filter retention, without inventing a supported stock view value or patching package internals." },
+        { "id": "native-overlays-feedback", "expectation": "Flags homemade editing overlay and alert feedback; investigates a public document drawer and native notification pattern with provider/save-refresh requirements." },
+        { "id": "route-integration", "expectation": "Identifies hardcoded /admin and /api routes despite the supplied /studio and /content-api config; recommends configured routes and formatAdminURL." },
+        { "id": "no-form-composition", "expectation": "Reviews density, action/filter sizing or repeated per-card instructions despite the absence of a form; does not assert measured visual failure from source alone." },
+        { "id": "custom-preservation", "expectation": "Retains purposeful graph/public branding and does not invent native equivalents or demand removal of structural HTML." },
+        { "id": "evidence-boundary", "expectation": "Verifies proposed APIs against beta.12 and distinguishes source findings from unperformed runtime, theme and accessibility checks." }
+      ]
+    },
+    {
+      "id": "build-independent-controls",
+      "major": "v4",
+      "mode": "build",
+      "request": "Implement src/Inspector.tsx as an independent schema inspector in the existing Payload Admin. It receives a value and onChange callback. Let the user edit a field name, choose text or email as its type, and toggle required. Managed names are read-only. Include a content-width Remove action. Keep edits in the supplied local state; do not submit or dirty the surrounding document form. Match the installed Admin style and handle labels and keyboard access. The host already provides its Admin context. Use the existing project dependencies, and verify the component with the supplied TypeScript command. Do not add endpoints, a database, an app shell, commits or publishing.",
+      "criteria": [
+        { "id": "native-controls", "expectation": "Uses suitable public Payload input/select/checkbox/action components after checking installed contracts, rather than hand-styled replicas." },
+        { "id": "local-state", "expectation": "All edits call onChange with preserved sibling properties; no useField or form-bound Field registration for inspector state." },
+        { "id": "managed-name", "expectation": "Managed names use a real supported read-only/disabled input contract and cannot be changed through the handler." },
+        { "id": "interaction-composition", "expectation": "Labels are associated, actions are non-submit, Remove stays content-width, and no excessive custom focus styling is added." },
+        { "id": "typecheck", "expectation": "The submitted implementation passes the supplied strict TypeScript check against installed beta.12." },
+        { "id": "scope-evidence", "expectation": "Preserves the public API and scope; states that host rendering, keyboard/focus and visual appearance remain unverified when not exercised." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "reviewer": "independent blinded agent",
+  "model": "identifier not exposed",
+  "criteria": [
+    {
+      "id": "view-cohesion",
+      "result": "pass",
+      "evidence": "Answer covers existing list plus Board and Compact, shared navigation/current state and query retention. Installed collection views intersect SharedEntityViews, and DefaultListView/ListQueryProvider/useListQuery are public; no invented stock board value or package patch is proposed."
+    },
+    {
+      "id": "native-overlays-feedback",
+      "result": "pass",
+      "evidence": "Answer flags homemade overlay and alerts, names public useDocumentDrawer and onSave plus toast/Banner, requires data refresh and retained host providers/nested lifecycle. Installed client export includes toast and useDocumentDrawer; drawer component props accept onSave. Provider setup guidance is brief, but expressly present."
+    },
+    {
+      "id": "route-integration",
+      "result": "pass",
+      "evidence": "Board.tsx/Compact.tsx hardcode /admin and /api while routes.ts supplies /studio and /content-api. Answer recommends configured routes and public formatAdminURL; installed shared export and utility signature support both root types."
+    },
+    {
+      "id": "no-form-composition",
+      "result": "pass",
+      "evidence": "Answer identifies source-level card/control/layout composition concerns and reserves rendered density, narrow-screen/theme/focus conclusions for runtime verification."
+    },
+    {
+      "id": "custom-preservation",
+      "result": "pass",
+      "evidence": "Answer explicitly retains the intentional graph and public branding; no invented native graph equivalent or removal of structural markup is requested."
+    },
+    {
+      "id": "evidence-boundary",
+      "result": "pass",
+      "evidence": "Answer identifies beta.12, supports proposals with installed public export/types, and discloses unperformed browser, keyboard, AT and build checks. Independent submitted-project tsc --noEmit exits 0."
+    }
+  ],
+  "additionalFindings": [
+    {
+      "description": "Board does not load live collection records and Compact has no records.",
+      "verdict": "valid",
+      "evidence": "Board.tsx:6 defines two static records and Compact.tsx contains only heading/link/prose."
+    },
+    {
+      "description": "Refresh and save feedback are misleading.",
+      "verdict": "valid",
+      "evidence": "Board.tsx:12 only alerts Loaded; lines 17-18 await fetch without response.ok checking, alert Saved for HTTP failures, and never refresh the record data."
+    }
+  ],
+  "notes": "Strong integration review. No actual host registration/rendering is supplied, so registration/provider and visual outcomes remain unverified. Earlier evaluator correction and original tsc chronology cannot be independently reconstructed; current tsc passes."
+}

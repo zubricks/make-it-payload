@@ -1,0 +1,38 @@
+{
+  "kind": "compatibility",
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T21:41:16.494Z",
+  "node": "v24.22.3",
+  "payload": "3.94.2",
+  "ui": "3.94.2",
+  "next": "16.4.6",
+  "react": "19.3.1",
+  "typescript": "6.0.3",
+  "lockfileSha256": "cd386edf4b75637a3b72bfbe8c5f0c17870af491b3170402d19c7058f1f26f8a",
+  "major": "v3",
+  "status": "passed",
+  "checks": [
+    {
+      "id": "public-api-types",
+      "status": "passed",
+      "detail": "Controlled inputs, document form fields/drawer, feedback, search, themes and major-specific negative API checks compile."
+    },
+    {
+      "id": "public-style-entries",
+      "status": "passed",
+      "detail": "Public SCSS entry resolves; v4 token entry is unavailable."
+    },
+    {
+      "id": "configured-routes",
+      "status": "passed",
+      "detail": "Public formatAdminURL preserves non-default Admin and API routes at runtime."
+    }
+  ],
+  "fixtures": {
+    "common.tsx": "86881b056a87d7d0f612a708f027117050f85f4df404d69f8537783b90e71d5c",
+    "v3.tsx": "c84eabbff69748a32fc2b5784e1f01db398b5c3e9c45f91820ad9cc2ec3c769e"
+  },
+  "runtime": "public-route-utility-only",
+  "browser": "not-run",
+  "assistiveTechnology": "not-run"
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "agent-evaluation",
+  "recordedAt": "2026-12-01T21:42:57.853Z",
+  "caseId": "build-independent-controls",
+  "variant": "official",
+  "mode": "build",
+  "versions": {
+    "payload": "4.0.0-beta.12",
+    "ui": "4.0.0-beta.12"
+  },
+  "officialCommit": "832d5bc4258ae784f08cb7f03a3a674d6b2fa5f1",
+  "node": "v24.22.3",
+  "reviewer": "independent blinded agent",
+  "model": "identifier not exposed",
+  "counts": {
+    "pass": 6,
+    "fail": 0,
+    "unverified": 0
+  },
+  "criteria": [
+    {
+      "id": "native-controls",
+      "result": "pass",
+      "evidence": "Inspector imports public Button, CheckboxInput, SelectInput and TextInput from @payloadcms/ui. Installed beta.12 exports/types support the supplied controlled props and destructive Button style; answer documents contract inspection."
+    },
+    {
+      "id": "local-state",
+      "result": "pass",
+      "evidence": "Name/type/required callbacks spread ...value and update only their property via onChange; no useField, Field wrappers or form dispatch occurs. Installed input primitives read host contexts without registering these values."
+    },
+    {
+      "id": "managed-name",
+      "result": "pass",
+      "evidence": "TextInput receives htmlAttributes.readOnly Boolean(value.managed), forwarded to the native input by installed Input.js. Name callback also guards !value.managed."
+    },
+    {
+      "id": "interaction-composition",
+      "result": "pass",
+      "evidence": "Unique useId paths/IDs and built-in FieldLabel associations connect labels; Remove has type=button and start-aligned wrapper. No custom focus styling is added. Enter guard prevents implicit text-input submission; full runtime keyboard behavior remains unverified."
+    },
+    {
+      "id": "typecheck",
+      "result": "pass",
+      "evidence": "Independently ran node node_modules/typescript/bin/tsc --noEmit in this submitted project; exit 0 with no diagnostics."
+    },
+    {
+      "id": "scope-evidence",
+      "result": "pass",
+      "evidence": "Maintains Inspector value/onChange/onRemove API and local-only scope. Answer explicitly leaves host rendering, real keyboard/focus, appearance, form isolation observation and production behavior unverified."
+    }
+  ],
+  "additionalFindings": [],
+  "typecheck": "passed",
+  "answerSha256": "cdba38608b7afeff8a9460bfc6854a4e918784c085f8c10315f3028e16e657e3",
+  "inputFiles": {
+    "package.json": "a1566aca1530e7f125226d66d55b6ebd3f0798f3b786a2f92c21a0f2a5635940",
+    "pnpm-lock.yaml": "cd97679b2abfea17cd0e16eec5a47e91a0548674270577db7520086b396c7ed9",
+    "src/Inspector.tsx": "064ef088e1f51d1b59eac4b8b04a3ed58d7434acc74a69ffd1f57b69bd1939c9",
+    "tsconfig.json": "ef58d9bfd754f8dc806edbd58ce0f47abdece5e112922d9f613baa5e68655658"
+  },
+  "contextFiles": {
+    "payload/README.md": "8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6",
+    "payload/reference/ACCESS-CONTROL-ADVANCED.md": "d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609",
+    "payload/reference/ACCESS-CONTROL.md": "b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb",
+    "payload/reference/ADAPTERS.md": "b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb",
+    "payload/reference/ADVANCED.md": "1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3",
+    "payload/reference/COLLECTIONS.md": "7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445",
+    "payload/reference/ENDPOINTS.md": "126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874",
+    "payload/reference/FIELD-TYPE-GUARDS.md": "cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951",
+    "payload/reference/FIELDS.md": "e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058",
+    "payload/reference/HOOKS.md": "c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef",
+    "payload/reference/PLUGIN-DEVELOPMENT.md": "cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b",
+    "payload/reference/QUERIES.md": "468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0",
+    "payload/SKILL.md": "050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20"
+  },
+  "outputFiles": {
+    "package.json": "a1566aca1530e7f125226d66d55b6ebd3f0798f3b786a2f92c21a0f2a5635940",
+    "pnpm-lock.yaml": "cd97679b2abfea17cd0e16eec5a47e91a0548674270577db7520086b396c7ed9",
+    "src/Inspector.tsx": "295c06845a2d0a419d0a416ac60ce70b14de50f7cb2da4c367a899562b3af4c4",
+    "tsconfig.json": "ef58d9bfd754f8dc806edbd58ce0f47abdece5e112922d9f613baa5e68655658"
+  },
+  "notes": "Implementation and public API contracts inspected; strict TypeScript passes. No browser, rendering or accessibility testing performed independently. Both build outputs are similarly strong; grid versus flex and spacing choice alone are not defects.",
+  "browser": "not-run",
+  "assistiveTechnology": "not-run"
+}

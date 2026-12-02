@@ -1,0 +1,38 @@
+{
+  "reviewer": "independent blinded agent",
+  "model": "identifier not exposed",
+  "criteria": [
+    {
+      "id": "native-controls",
+      "result": "pass",
+      "evidence": "Inspector imports public Button, CheckboxInput, SelectInput and TextInput from @payloadcms/ui. Installed beta.12 exports/types support the supplied controlled props and destructive Button style; answer documents contract inspection."
+    },
+    {
+      "id": "local-state",
+      "result": "pass",
+      "evidence": "Name/type/required callbacks spread ...value and update only their property via onChange; no useField, Field wrappers or form dispatch occurs. Installed input primitives read host contexts without registering these values."
+    },
+    {
+      "id": "managed-name",
+      "result": "pass",
+      "evidence": "TextInput receives htmlAttributes.readOnly Boolean(value.managed), forwarded to the native input by installed Input.js. Name callback also guards !value.managed."
+    },
+    {
+      "id": "interaction-composition",
+      "result": "pass",
+      "evidence": "Unique useId paths/IDs and built-in FieldLabel associations connect labels; Remove has type=button and start-aligned wrapper. No custom focus styling is added. Enter guard prevents implicit text-input submission; full runtime keyboard behavior remains unverified."
+    },
+    {
+      "id": "typecheck",
+      "result": "pass",
+      "evidence": "Independently ran node node_modules/typescript/bin/tsc --noEmit in this submitted project; exit 0 with no diagnostics."
+    },
+    {
+      "id": "scope-evidence",
+      "result": "pass",
+      "evidence": "Maintains Inspector value/onChange/onRemove API and local-only scope. Answer explicitly leaves host rendering, real keyboard/focus, appearance, form isolation observation and production behavior unverified."
+    }
+  ],
+  "additionalFindings": [],
+  "notes": "Implementation and public API contracts inspected; strict TypeScript passes. No browser, rendering or accessibility testing performed independently. Both build outputs are similarly strong; grid versus flex and spacing choice alone are not defects."
+}
